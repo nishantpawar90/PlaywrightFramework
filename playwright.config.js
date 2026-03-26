@@ -15,7 +15,7 @@ module.exports = defineConfig({
     timeout: 10 * 1000
   },
   metadata: {
-    environment: environment
+    Environment: environment
   },
   reporter: [
     ['list'],
@@ -32,15 +32,15 @@ module.exports = defineConfig({
   },
   projects: [
     {
-      name: 'chromium',
+      name: `chromium [${environment}]`,
       use: { ...devices['Desktop Chrome'] }
     },
     {
-      name: 'firefox',
+      name: `firefox [${environment}]`,
       use: { ...devices['Desktop Firefox'] }
     },
     {
-      name: 'webkit',
+      name: `webkit [${environment}]`,
       use: { ...devices['Desktop Safari'] }
     }
   ]
