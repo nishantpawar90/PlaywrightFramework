@@ -7,6 +7,15 @@ on:
   pull_request:
     branches: ["**"]
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target environment'
+        required: true
+        default: 'QA'
+        type: choice
+        options:
+          - QA
+          - Accp
 
 jobs:
   test:
@@ -33,6 +42,7 @@ jobs:
         run: npx playwright test
         env:
           BASE_URL: https://www.saucedemo.com
+          TEST_ENVIRONMENT: ${{ github.event.inputs.environment || 'QA' }}
 
       - name: Upload Playwright HTML report
         if: always()

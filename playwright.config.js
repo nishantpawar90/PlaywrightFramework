@@ -2,6 +2,8 @@
 const { defineConfig, devices } = require('@playwright/test');
 const env = require('./config/env');
 
+const environment = process.env.TEST_ENVIRONMENT || 'QA';
+
 module.exports = defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -11,6 +13,9 @@ module.exports = defineConfig({
   timeout: 30 * 1000,
   expect: {
     timeout: 10 * 1000
+  },
+  metadata: {
+    environment: environment
   },
   reporter: [
     ['list'],
