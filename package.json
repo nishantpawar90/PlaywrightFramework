@@ -1,0 +1,17 @@
+{
+  "name": "playwright-js-pom-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready Playwright Test framework using JavaScript, POM, fixtures, and CI.",
+  "scripts": {
+    "test": "playwright test",
+    "headed": "playwright test --headed",
+    "debug": "playwright test --debug",
+    "report": "playwright show-report reports/html",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "dotenv": "latest"
+  }
+}

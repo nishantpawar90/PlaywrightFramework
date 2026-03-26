@@ -1,0 +1,12 @@
+# Node modules
+node_modules/
+
+# Playwright outputs
+playwright-report/
+test-results/
+
+# Framework reports
+reports/html/
+
+# Environment file
+.env
