@@ -1,8 +1,15 @@
-// Page object for saucedemo.com product detail page.
-const BasePage = require('./base.page');
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './base.page';
 
-class ProductPage extends BasePage {
-    constructor(page) {
+export class ProductPage extends BasePage {
+    readonly productName: Locator;
+    readonly productDescription: Locator;
+    readonly productPrice: Locator;
+    readonly addToCartButton: Locator;
+    readonly removeButton: Locator;
+    readonly backButton: Locator;
+
+    constructor(page: Page) {
         super(page);
         this.productName = page.locator('.inventory_details_name');
         this.productDescription = page.locator('.inventory_details_desc');
@@ -12,29 +19,27 @@ class ProductPage extends BasePage {
         this.backButton = page.locator('#back-to-products');
     }
 
-    async getProductNameText() {
+    async getProductNameText(): Promise<string | null> {
         return this.productName.textContent();
     }
 
-    async getProductPriceText() {
+    async getProductPriceText(): Promise<string | null> {
         return this.productPrice.textContent();
     }
 
-    async getProductDescriptionText() {
+    async getProductDescriptionText(): Promise<string | null> {
         return this.productDescription.textContent();
     }
 
-    async addToCart() {
+    async addToCart(): Promise<void> {
         await this.addToCartButton.click();
     }
 
-    async removeFromCart() {
+    async removeFromCart(): Promise<void> {
         await this.removeButton.click();
     }
 
-    async goBackToProducts() {
+    async goBackToProducts(): Promise<void> {
         await this.backButton.click();
     }
 }
-
-module.exports = ProductPage;

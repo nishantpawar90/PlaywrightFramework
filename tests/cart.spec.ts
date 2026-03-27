@@ -1,5 +1,4 @@
-// Cart page tests for www.saucedemo.com.
-const { test, expect } = require('../fixtures/test.fixture');
+import { test, expect } from '../fixtures/test.fixture';
 
 test.describe('Cart', () => {
     test.beforeEach(async ({ loginPage, validUser }) => {

@@ -1,5 +1,4 @@
-// End-to-end test: Add Sauce Labs Backpack to cart and complete checkout.
-const { test, expect } = require('../fixtures/test.fixture');
+import { test, expect } from '../fixtures/test.fixture';
 
 test.describe('E2E - Purchase Backpack', () => {
     test('should add Sauce Labs Backpack to cart, checkout, and verify order confirmation', async ({ loginPage, validUser, inventoryPage, cartPage, checkoutPage }) => {

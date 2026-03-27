@@ -1,8 +1,15 @@
-// Page object for saucedemo.com cart page.
-const BasePage = require('./base.page');
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './base.page';
 
-class CartPage extends BasePage {
-    constructor(page) {
+export class CartPage extends BasePage {
+    readonly cartItems: Locator;
+    readonly cartItemNames: Locator;
+    readonly cartItemPrices: Locator;
+    readonly checkoutButton: Locator;
+    readonly continueShoppingButton: Locator;
+    readonly removeButtons: Locator;
+
+    constructor(page: Page) {
         super(page);
         this.cartItems = page.locator('.cart_item');
         this.cartItemNames = page.locator('.inventory_item_name');
@@ -12,33 +19,31 @@ class CartPage extends BasePage {
         this.removeButtons = page.locator('button:has-text("Remove")');
     }
 
-    async goToCart() {
+    async goToCart(): Promise<void> {
         await this.navigate('/cart.html');
     }
 
-    async getCartItemCount() {
+    async getCartItemCount(): Promise<number> {
         return this.cartItems.count();
     }
 
-    async getItemNameByIndex(index) {
+    async getItemNameByIndex(index: number): Promise<string | null> {
         return this.cartItemNames.nth(index).textContent();
     }
 
-    async getItemPriceByIndex(index) {
+    async getItemPriceByIndex(index: number): Promise<string | null> {
         return this.cartItemPrices.nth(index).textContent();
     }
 
-    async removeItemByIndex(index) {
+    async removeItemByIndex(index: number): Promise<void> {
         await this.removeButtons.nth(index).click();
     }
 
-    async clickCheckout() {
+    async clickCheckout(): Promise<void> {
         await this.checkoutButton.click();
     }
 
-    async continueShopping() {
+    async continueShopping(): Promise<void> {
         await this.continueShoppingButton.click();
     }
 }
-
-module.exports = CartPage;

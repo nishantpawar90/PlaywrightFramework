@@ -1,5 +1,4 @@
-// Login tests for www.saucedemo.com.
-const { test, expect } = require('../fixtures/test.fixture');
+import { test, expect } from '../fixtures/test.fixture';
 
 test.describe('Login', () => {
     test('should login successfully with valid credentials', async ({ loginPage, validUser, page }) => {

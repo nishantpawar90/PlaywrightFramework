@@ -1,8 +1,22 @@
-// Page object for saucedemo.com checkout flow.
-const BasePage = require('./base.page');
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './base.page';
 
-class CheckoutPage extends BasePage {
-    constructor(page) {
+export class CheckoutPage extends BasePage {
+    readonly firstNameInput: Locator;
+    readonly lastNameInput: Locator;
+    readonly postalCodeInput: Locator;
+    readonly continueButton: Locator;
+    readonly cancelButton: Locator;
+    readonly errorMessage: Locator;
+    readonly summaryItems: Locator;
+    readonly subtotalLabel: Locator;
+    readonly taxLabel: Locator;
+    readonly totalLabel: Locator;
+    readonly finishButton: Locator;
+    readonly completeHeader: Locator;
+    readonly backHomeButton: Locator;
+
+    constructor(page: Page) {
         super(page);
         // Step one - your information
         this.firstNameInput = page.locator('#first-name');
@@ -24,39 +38,37 @@ class CheckoutPage extends BasePage {
         this.backHomeButton = page.locator('#back-to-products');
     }
 
-    async fillInformation(firstName, lastName, postalCode) {
+    async fillInformation(firstName: string, lastName: string, postalCode: string): Promise<void> {
         await this.firstNameInput.fill(firstName);
         await this.lastNameInput.fill(lastName);
         await this.postalCodeInput.fill(postalCode);
     }
 
-    async clickContinue() {
+    async clickContinue(): Promise<void> {
         await this.continueButton.click();
     }
 
-    async clickFinish() {
+    async clickFinish(): Promise<void> {
         await this.finishButton.click();
     }
 
-    async clickCancel() {
+    async clickCancel(): Promise<void> {
         await this.cancelButton.click();
     }
 
-    async getCompleteHeaderText() {
+    async getCompleteHeaderText(): Promise<string | null> {
         return this.completeHeader.textContent();
     }
 
-    async getTotalText() {
+    async getTotalText(): Promise<string | null> {
         return this.totalLabel.textContent();
     }
 
-    async getErrorMessage() {
+    async getErrorMessage(): Promise<string | null> {
         return this.errorMessage.textContent();
     }
 
-    async goBackHome() {
+    async goBackHome(): Promise<void> {
         await this.backHomeButton.click();
     }
 }
-
-module.exports = CheckoutPage;

@@ -1,8 +1,18 @@
-// Page object for saucedemo.com inventory (home) page.
-const BasePage = require('./base.page');
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './base.page';
 
-class InventoryPage extends BasePage {
-    constructor(page) {
+export class InventoryPage extends BasePage {
+    readonly pageTitle: Locator;
+    readonly inventoryItems: Locator;
+    readonly inventoryItemNames: Locator;
+    readonly inventoryItemPrices: Locator;
+    readonly cartBadge: Locator;
+    readonly cartLink: Locator;
+    readonly burgerMenu: Locator;
+    readonly logoutLink: Locator;
+    readonly sortDropdown: Locator;
+
+    constructor(page: Page) {
         super(page);
         this.pageTitle = page.locator('.title');
         this.inventoryItems = page.locator('.inventory_item');
@@ -15,52 +25,50 @@ class InventoryPage extends BasePage {
         this.sortDropdown = page.locator('[data-test="product-sort-container"]');
     }
 
-    async goToInventory() {
+    async goToInventory(): Promise<void> {
         await this.navigate('/inventory.html');
     }
 
-    async getPageTitleText() {
+    async getPageTitleText(): Promise<string | null> {
         return this.pageTitle.textContent();
     }
 
-    async getItemCount() {
+    async getItemCount(): Promise<number> {
         return this.inventoryItems.count();
     }
 
-    async addItemToCartByName(name) {
+    async addItemToCartByName(name: string): Promise<void> {
         const item = this.page.locator('.inventory_item').filter({ hasText: name });
         await item.locator('button:has-text("Add to cart")').click();
     }
 
-    async removeItemByName(name) {
+    async removeItemByName(name: string): Promise<void> {
         const item = this.page.locator('.inventory_item').filter({ hasText: name });
         await item.locator('button:has-text("Remove")').click();
     }
 
-    async clickItemByName(name) {
+    async clickItemByName(name: string): Promise<void> {
         await this.page.locator('.inventory_item_name').filter({ hasText: name }).click();
     }
 
-    async goToCart() {
+    async goToCart(): Promise<void> {
         await this.cartLink.click();
     }
 
-    async getCartBadgeCount() {
+    async getCartBadgeCount(): Promise<string | null> {
         return this.cartBadge.textContent();
     }
 
-    async isCartBadgeVisible() {
+    async isCartBadgeVisible(): Promise<boolean> {
         return this.cartBadge.isVisible();
     }
 
-    async sortBy(value) {
+    async sortBy(value: string): Promise<void> {
         await this.sortDropdown.selectOption(value);
     }
 
-    async logout() {
+    async logout(): Promise<void> {
         await this.burgerMenu.click();
         await this.logoutLink.click();
     }
 }
-
-module.exports = InventoryPage;

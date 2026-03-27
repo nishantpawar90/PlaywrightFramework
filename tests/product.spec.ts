@@ -1,5 +1,4 @@
-// Product detail page tests for www.saucedemo.com.
-const { test, expect } = require('../fixtures/test.fixture');
+import { test, expect } from '../fixtures/test.fixture';
 
 test.describe('Product Detail', () => {
     test.beforeEach(async ({ loginPage, validUser, inventoryPage }) => {
@@ -19,10 +18,10 @@ test.describe('Product Detail', () => {
 
     test('should display product description', async ({ productPage }) => {
         const desc = await productPage.getProductDescriptionText();
-        expect(desc.length).toBeGreaterThan(0);
+        expect(desc!.length).toBeGreaterThan(0);
     });
 
-    test('should add product to cart from detail page', async ({ productPage, page }) => {
+    test('should add product to cart from detail page', async ({ productPage }) => {
         await productPage.addToCart();
         await expect(productPage.removeButton).toBeVisible();
     });

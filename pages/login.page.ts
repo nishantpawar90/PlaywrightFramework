@@ -1,8 +1,13 @@
-// Page object for saucedemo.com login page.
-const BasePage = require('./base.page');
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './base.page';
 
-class LoginPage extends BasePage {
-    constructor(page) {
+export class LoginPage extends BasePage {
+    readonly usernameInput: Locator;
+    readonly passwordInput: Locator;
+    readonly loginButton: Locator;
+    readonly errorMessage: Locator;
+
+    constructor(page: Page) {
         super(page);
         this.usernameInput = page.locator('#user-name');
         this.passwordInput = page.locator('#password');
@@ -10,23 +15,23 @@ class LoginPage extends BasePage {
         this.errorMessage = page.locator('[data-test="error"]');
     }
 
-    async goToLogin() {
+    async goToLogin(): Promise<void> {
         await this.navigate('/');
     }
 
-    async enterUsername(username) {
+    async enterUsername(username: string): Promise<void> {
         await this.usernameInput.fill(username);
     }
 
-    async enterPassword(password) {
+    async enterPassword(password: string): Promise<void> {
         await this.passwordInput.fill(password);
     }
 
-    async clickLogin() {
+    async clickLogin(): Promise<void> {
         await this.loginButton.click();
     }
 
-    async login(username, password) {
+    async login(username: string, password: string): Promise<void> {
         await this.goToLogin();
         await this.enterUsername(username);
         await this.enterPassword(password);
@@ -34,13 +39,11 @@ class LoginPage extends BasePage {
         await this.page.waitForURL('**/inventory.html');
     }
 
-    async getErrorMessage() {
+    async getErrorMessage(): Promise<string | null> {
         return this.errorMessage.textContent();
     }
 
-    async isErrorVisible() {
+    async isErrorVisible(): Promise<boolean> {
         return this.errorMessage.isVisible();
     }
 }
-
-module.exports = LoginPage;

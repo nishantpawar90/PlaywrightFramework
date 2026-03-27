@@ -1,8 +1,8 @@
 {
-  "name": "playwright-js-pom-framework",
+  "name": "playwright-ts-pom-framework",
   "version": "1.0.0",
   "private": true,
-  "description": "Production-ready Playwright Test framework using JavaScript, POM, fixtures, and CI.",
+  "description": "Production-ready Playwright Test framework using TypeScript, POM, fixtures, and CI.",
   "scripts": {
     "test": "playwright test",
     "headed": "playwright test --headed",
@@ -12,6 +12,8 @@
   },
   "devDependencies": {
     "@playwright/test": "latest",
-    "dotenv": "latest"
+    "@types/node": "latest",
+    "dotenv": "latest",
+    "typescript": "latest"
   }
 }

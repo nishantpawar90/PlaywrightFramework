@@ -1,5 +1,4 @@
-// Checkout flow tests for www.saucedemo.com.
-const { test, expect } = require('../fixtures/test.fixture');
+import { test, expect } from '../fixtures/test.fixture';
 
 test.describe('Checkout', () => {
     test.beforeEach(async ({ loginPage, validUser, inventoryPage, cartPage }) => {
